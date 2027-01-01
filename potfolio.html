@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jayasri | Personal Portfolio</title>
+
+<style>
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ff;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Navigation */
+header {
+    background: #432568;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+}
+
+.logo span {
+    color: #e7b5ff;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #e7b5ff;
+}
+
+/* Home */
+.home {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(
+        135deg,
+        #e8dcff,
+        #f8eaff,
+        #d8c4ff
+    );
+}
+
+.home-content {
+    max-width: 750px;
+}
+
+.welcome {
+    color: #7842a8;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.home h1 {
+    font-size: 50px;
+    color: #432568;
+    margin: 15px 0;
+}
+
+.home h1 span {
+    color: #9855c9;
+}
+
+.home h3 {
+    color: #68418a;
+    margin-bottom: 18px;
+}
+
+.home-content p {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background: #7041a4;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #432568;
+    transform: translateY(-3px);
+}
+
+/* Common Sections */
+.section {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 34px;
+    color: #542d83;
+    margin-bottom: 35px;
+}
+
+/* About */
+.about-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+.about-box p {
+    font-size: 18px;
+}
+
+/* Education */
+.education {
+    background: #eee5ff;
+}
+
+.education-box {
+    max-width: 600px;
+    margin: 15px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #00000010;
+}
+
+.education-box h3 {
+    color: #7041a4;
+    margin-bottom: 8px;
+}
+
+/* Skills */
+.skill-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.skill-card {
+    background: white;
+    color: #7041a4;
+    padding: 22px 35px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px #00000012;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    background: #7041a4;
+    color: white;
+    transform: translateY(-7px);
+}
+
+/* Projects */
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #00000012;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+.project-card h3 {
+    color: #7041a4;
+    margin-bottom: 15px;
+}
+
+/* Contact */
+.contact {
+    background: #eee5ff;
+}
+
+form {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #c8b4df;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid #7041a4;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#response {
+    color: #542d83;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    background: #432568;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .project-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .home h1 {
+        font-size: 35px;
+    }
+
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 45px 6%;
+    }
+
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .about-box {
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+<nav class="navbar">
+
+    <h2 class="logo">Jayasri<span>.</span></h2>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<!-- Home Section -->
+<section id="home" class="home">
+
+<div class="home-content">
+
+    <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+    <h1>Hello, I'm <span>Jayasri</span></h1>
+
+    <h3>Student | Web Developer | Python Learner</h3>
+
+    <p>
+        I am passionate about technology,
+        programming and creating beautiful websites.
+        Welcome to my personal portfolio!
+    </p>
+
+    <a href="#about" class="btn">About Me</a>
+    <a href="#projects" class="btn">My Projects</a>
+
+</div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section">
+
+    <h2>About Me</h2>
+
+    <div class="about-box">
+
+        <p>
+            Hello! My name is Jayasri.
+            I am a B.Tech Computer Science student
+            specializing in Artificial Intelligence
+            and Machine Learning.
+
+            I enjoy learning new technologies,
+            listening to music and exploring programming.
+            My goal is to become a skilled software developer.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Education Section -->
+<section id="education" class="section education">
+
+    <h2>My Education</h2>
+
+    <div class="education-box">
+        <h3>B.Tech - CSE (AI & ML)</h3>
+        <p>NRI College</p>
+        <p>Currently Pursuing</p>
+    </div>
+
+    <div class="education-box">
+        <h3>Intermediate - MPC</h3>
+        <p>Completed</p>
+    </div>
+
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="section">
+
+    <h2>My Skills</h2>
+
+    <div class="skill-container">
+
+        <div class="skill-card">HTML</div>
+        <div class="skill-card">CSS</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">Python</div>
+        <div class="skill-card">MS Office</div>
+        <div class="skill-card">AI & ML</div>
+
+    </div>
+
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="section">
+
+    <h2>My Projects</h2>
+
+    <div class="project-container">
+
+        <div class="project-card">
+            <h3>Personal Portfolio</h3>
+            <p>
+                A personal portfolio website developed
+                using HTML, CSS and JavaScript.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>College Event Website</h3>
+            <p>
+                A website displaying college events
+                and announcements.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Python Calculator</h3>
+            <p>
+                A simple calculator developed
+                using Python programming.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section contact">
+
+    <h2>Contact Me</h2>
+
+    <form id="contactForm">
+
+        <input type="text" id="name"
+        placeholder="Enter Your Name" required>
+
+        <input type="email" id="email"
+        placeholder="Enter Your Email" required>
+
+        <textarea id="message"
+        placeholder="Enter Your Message" required></textarea>
+
+        <button type="submit" class="btn">
+            Send Message
+        </button>
+
+    </form>
+
+    <p id="response"></p>
+
+</section>
+
+<!-- Footer -->
+<footer>
+
+    <h3>Jayasri's Portfolio</h3>
+
+    <p>Designed using HTML, CSS and JavaScript</p>
+
+    <p>© 2027 All Rights Reserved</p>
+
+</footer>
+
+<!-- JavaScript -->
+<script>
+
+window.onload = function() {
+    console.log("Welcome to Jayasri's Portfolio!");
+};
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    document.getElementById("response").innerText =
+    "Thank you, " + name + "! Your message was submitted successfully.";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
